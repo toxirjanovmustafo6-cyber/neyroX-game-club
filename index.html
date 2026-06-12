@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="uz">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>neyroX — Game Club</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <!-- ===== LOGIN PAGE ===== -->
+        <div id="login-page" class="page active">
+            <div class="login-box">
+                <div class="login-logo">neyro<span>X</span></div>
+                <div class="login-sub">Game Club — Urganch ✦ Kirish</div>
+                <div
+                    style="
+                        display: flex;
+                        flex-direction: column;
+                        gap: 14px;
+                        margin-top: 24px;
+                    "
+                >
+                    <button class="btn-primary" onclick="guestLogin()">
+                        🎮 KIRISH
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== USER PANEL ===== -->
+        <div id="user-panel" class="page">
+            <nav class="navbar">
+                <div class="nav-logo">neyro<span>X</span></div>
+                <div class="nav-links">
+                    <button
+                        class="nav-link active"
+                        onclick="userNav('computers', this)"
+                    >
+                        🖥️ Kompyuterlar
+                    </button>
+                    <button class="nav-link" onclick="userNav('menu', this)">
+                        🍔 Menyu
+                    </button>
+                    <button
+                        class="nav-link"
+                        onclick="userNav('mybookings', this)"
+                    >
+                        📅 Bron
+                    </button>
+                    <button class="nav-link" onclick="userNav('profile', this)">
+                        👤 Profil
+                    </button>
+                </div>
+                <div class="nav-right">
+                    <div class="nav-user">
+                        <div class="nav-avatar" id="user-avatar-nav">M</div>
+                        <span class="nav-name" id="user-name-nav">Mehmon</span>
+                    </div>
+                    <button class="btn-logout" onclick="logout()">
+                        Chiqish
+                    </button>
+                </div>
+            </nav>
+            <div class="main-content">
+                <div class="hero" id="user-hero">
+                    <div class="hero-tag">🎮 URGANCH #1 GAME CLUB</div>
+                    <h1>
+                        O'ynash vaqti<br /><span class="green glow-text"
+                            >neyroX</span
+                        >
+                    </h1>
+                    <p>
+                        Eng zamonaviy kompyuterlar, tezkor internet, qulay
+                        narxlar — siz uchun!
+                    </p>
+                    <div class="hero-btns">
+                        <button
+                            class="btn-hero btn-hero-primary"
+                            onclick="
+                                userNav(
+                                    'computers',
+                                    document.querySelector('.nav-link'),
+                                )
+                            "
+                        >
+                            Kompyuter Band Qilish
+                        </button>
+                        <button
+                            class="btn-hero btn-hero-sec"
+                            onclick="
+                                userNav(
+                                    'menu',
+                                    document.querySelectorAll('.nav-link')[1],
+                                )
+                            "
+                        >
+                            Menyu Ko'rish
+                        </button>
+                    </div>
+                </div>
+
+                <div id="view-computers" class="container">
+                    <div class="stats-row" id="user-stats-row"></div>
+                    <div class="gallery-section">
+                        <div class="section-title">
+                            Atmosfera <span>& Zal</span>
+                        </div>
+                        <div class="gallery-grid" id="gallery-grid"></div>
+                    </div>
+                    <div class="section-title">
+                        Kompyuter <span>Holati</span>
+                    </div>
+                    <div class="computers-grid" id="user-pc-grid"></div>
+                </div>
+
+                <div id="view-menu" class="container" style="display: none">
+                    <div class="section-title">
+                        Ovqat & <span>Ichimliklar</span>
+                    </div>
+                    <!-- Food order for seated user -->
+                    <div
+                        id="food-order-banner"
+                        style="display: none"
+                        class="food-order-banner"
+                    >
+                        <div class="fob-left">
+                            <span class="fob-icon">🎮</span>
+                            <div>
+                                <div class="fob-title">
+                                    O'tirgan joydan zakaz!
+                                </div>
+                                <div class="fob-sub" id="fob-pc-name">
+                                    PC #1 uchun buyurtma
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fob-cart" onclick="openFoodCart()">
+                            🛒 Savatcha
+                            <span class="cart-badge" id="cart-badge">0</span>
+                        </div>
+                    </div>
+                    <div class="menu-filter" id="menu-filter-btns"></div>
+                    <div class="menu-grid" id="user-menu-grid"></div>
+                </div>
+
+                <div
+                    id="view-mybookings"
+                    class="container"
+                    style="display: none"
+                >
+                    <div class="section-title">
+                        Mening <span>Bronlarim</span>
+                    </div>
+                    <div class="booking-list" id="user-booking-list"></div>
+                </div>
+
+                <div id="view-profile" class="container" style="display: none">
+                    <div class="profile-card">
+                        <div class="profile-avatar" id="profile-avatar">M</div>
+                        <div class="profile-name" id="profile-name">Mehmon</div>
+                        <div class="profile-role">Foydalanuvchi</div>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <div class="profile-stat-num" id="ps-total">
+                                    0
+                                </div>
+                                <div class="profile-stat-lbl">Jami bronlar</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-num" id="ps-hours">
+                                    0
+                                </div>
+                                <div class="profile-stat-lbl">
+                                    O'ynalgan soat
+                                </div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-num" id="ps-spent">
+                                    0
+                                </div>
+                                <div class="profile-stat-lbl">
+                                    Sarflangan (so'm)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ADMIN PANEL ===== -->
+        <div id="admin-panel" class="page">
+            <nav class="navbar">
+                <div class="nav-logo">
+                    neyro<span>X</span>
+                    <span
+                        style="
+                            font-size: 11px;
+                            color: var(--accent2);
+                            font-family: Rajdhani, sans-serif;
+                            margin-left: 8px;
+                        "
+                        >ADMIN</span
+                    >
+                </div>
+                <div class="nav-links"></div>
+                <div class="nav-right">
+                    <div class="nav-user">
+                        <div
+                            class="nav-avatar"
+                            style="background: var(--accent3); color: #000"
+                        >
+                            AD
+                        </div>
+                        <span class="nav-name">Admin</span>
+                    </div>
+                    <button class="btn-logout" onclick="logout()">
+                        Chiqish
+                    </button>
+                </div>
+            </nav>
+            <div class="admin-sidebar show" id="admin-sidebar">
+                <button
+                    class="sidebar-item active"
+                    onclick="adminNav('dashboard', this)"
+                >
+                    <span class="sidebar-icon">📊</span>Dashboard
+                </button>
+                <button
+                    class="sidebar-item"
+                    onclick="adminNav('computers', this)"
+                >
+                    <span class="sidebar-icon">🖥️</span>Kompyuterlar
+                </button>
+                <button
+                    class="sidebar-item"
+                    onclick="adminNav('bookings', this)"
+                >
+                    <span class="sidebar-icon">📅</span>Bronlar
+                </button>
+                <button
+                    class="sidebar-item"
+                    onclick="adminNav('food-orders', this)"
+                >
+                    <span class="sidebar-icon">🍔</span>Ovqat Zakazlar
+                </button>
+                <button
+                    class="sidebar-item"
+                    onclick="adminNav('menu-admin', this)"
+                >
+                    <span class="sidebar-icon">🍽️</span>Menyu
+                </button>
+                <button
+                    class="sidebar-item"
+                    onclick="adminNav('gallery-admin', this)"
+                >
+                    <span class="sidebar-icon">🖼️</span>Galereya
+                </button>
+                <button
+                    class="sidebar-item"
+                    onclick="adminNav('reports', this)"
+                >
+                    <span class="sidebar-icon">📈</span>Hisobotlar
+                </button>
+                <button
+                    class="sidebar-item"
+                    onclick="adminNav('settings', this)"
+                >
+                    <span class="sidebar-icon">⚙️</span>Sozlamalar
+                </button>
+            </div>
+            <div class="admin-content">
+                <div class="container">
+                    <!-- Dashboard -->
+                    <div class="admin-view active" id="admin-dashboard">
+                        <div class="section-title" style="margin-bottom: 24px">
+                            📊 <span>Dashboard</span>
+                        </div>
+                        <div class="admin-stats" id="admin-stats-row"></div>
+                        <div class="table-wrap">
+                            <div class="table-header">
+                                <div class="table-title">Oxirgi Bronlar</div>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Foydalanuvchi</th>
+                                        <th>PC</th>
+                                        <th>Telefon</th>
+                                        <th>Vaqt</th>
+                                        <th>Davomiylik</th>
+                                        <th>Narx</th>
+                                        <th>To'lov</th>
+                                        <th>Holat</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-recent-bookings"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Computers -->
+                    <div class="admin-view" id="admin-computers">
+                        <div class="section-title" style="margin-bottom: 24px">
+                            🖥️ <span>Kompyuterlar Boshqaruvi</span>
+                        </div>
+                        <div class="admin-pc-grid" id="admin-pc-grid"></div>
+                    </div>
+
+                    <!-- Bookings -->
+                    <div class="admin-view" id="admin-bookings">
+                        <div class="section-title" style="margin-bottom: 24px">
+                            📅 <span>Barcha Bronlar</span>
+                        </div>
+                        <div class="table-wrap">
+                            <div class="table-header">
+                                <div class="table-title">Bronlar Ro'yxati</div>
+                                <div
+                                    style="
+                                        display: flex;
+                                        gap: 8px;
+                                        flex-wrap: wrap;
+                                    "
+                                >
+                                    <button
+                                        class="btn-sm success"
+                                        onclick="filterBookings('all')"
+                                    >
+                                        Barchasi
+                                    </button>
+                                    <button
+                                        class="btn-sm"
+                                        onclick="filterBookings('active')"
+                                    >
+                                        Faol
+                                    </button>
+                                    <button
+                                        class="btn-sm danger"
+                                        onclick="filterBookings('cancelled')"
+                                    >
+                                        Bekor
+                                    </button>
+                                </div>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Foydalanuvchi</th>
+                                        <th>PC</th>
+                                        <th>Telefon</th>
+                                        <th>Boshlanish</th>
+                                        <th>Davomiylik</th>
+                                        <th>Narx</th>
+                                        <th>To'lov</th>
+                                        <th>Holat</th>
+                                        <th>Amal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-all-bookings"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Food Orders Admin -->
+                    <div class="admin-view" id="admin-food-orders">
+                        <div class="section-title" style="margin-bottom: 24px">
+                            🍔 <span>Ovqat Zakazlar</span>
+                        </div>
+                        <div class="table-wrap">
+                            <div class="table-header">
+                                <div class="table-title">Yangi Zakazlar</div>
+                                <div style="display: flex; gap: 8px">
+                                    <button
+                                        class="btn-sm success"
+                                        onclick="filterFoodOrders('all')"
+                                    >
+                                        Barchasi
+                                    </button>
+                                    <button
+                                        class="btn-sm warning"
+                                        onclick="filterFoodOrders('pending')"
+                                    >
+                                        Kutilmoqda
+                                    </button>
+                                    <button
+                                        class="btn-sm"
+                                        onclick="filterFoodOrders('done')"
+                                    >
+                                        Bajarildi
+                                    </button>
+                                </div>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>PC</th>
+                                        <th>Telefon</th>
+                                        <th>Buyurtma</th>
+                                        <th>Jami</th>
+                                        <th>Vaqt</th>
+                                        <th>Holat</th>
+                                        <th>Amal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-food-orders-list"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Menu Admin -->
+                    <div class="admin-view" id="admin-menu-admin">
+                        <div class="section-title" style="margin-bottom: 24px">
+                            🍽️ <span>Menyu Boshqaruvi</span>
+                        </div>
+                        <div class="table-wrap" style="padding: 20px">
+                            <div
+                                class="admin-menu-list"
+                                id="admin-menu-list"
+                            ></div>
+                            <div
+                                style="
+                                    background: var(--bg3);
+                                    border: 1px solid var(--border);
+                                    border-radius: 12px;
+                                    padding: 20px;
+                                    margin-top: 8px;
+                                "
+                            >
+                                <div
+                                    style="
+                                        font-family: Orbitron, sans-serif;
+                                        font-size: 13px;
+                                        color: var(--accent);
+                                        margin-bottom: 16px;
+                                    "
+                                >
+                                    + YANGI TAOM QO'SHISH
+                                </div>
+                                <div class="add-form-grid">
+                                    <div class="form-group">
+                                        <label>Nomi</label
+                                        ><input
+                                            type="text"
+                                            id="new-item-name"
+                                            placeholder="Masalan: Burger"
+                                        />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Kategoriya</label
+                                        ><select id="new-item-cat">
+                                            <option>Ovqat</option>
+                                            <option>Ichimlik</option>
+                                            <option>Snack</option>
+                                            <option>Desert</option>
+                                            <option>Hot Drinks</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Narxi (so'm)</label
+                                        ><input
+                                            type="number"
+                                            id="new-item-price"
+                                            placeholder="15000"
+                                        />
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Tavsif</label
+                                        ><input
+                                            type="text"
+                                            id="new-item-desc"
+                                            placeholder="Qisqa tavsif"
+                                        />
+                                    </div>
+                                </div>
+                                <button
+                                    class="btn-primary"
+                                    style="margin-top: 12px; max-width: 200px"
+                                    onclick="addMenuItem()"
+                                >
+                                    QO'SHISH
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Admin -->
+                    <div class="admin-view" id="admin-gallery-admin">
+                        <div class="section-title" style="margin-bottom: 24px">
+                            🖼️ <span>Galereya Boshqaruvi</span>
+                        </div>
+                        <div class="table-wrap" style="padding: 24px">
+                            <div id="gallery-admin-list"></div>
+                            <button
+                                class="btn-primary"
+                                style="max-width: 200px; margin-top: 16px"
+                                onclick="addGallerySlot()"
+                            >
+                                + RASM QO'SHISH
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Reports -->
+                    <div class="admin-view" id="admin-reports">
+                        <div class="section-title" style="margin-bottom: 24px">
+                            📈 <span>Hisobotlar</span>
+                        </div>
+                        <div
+                            style="
+                                display: grid;
+                                grid-template-columns: repeat(
+                                    auto-fit,
+                                    minmax(280px, 1fr)
+                                );
+                                gap: 20px;
+                            "
+                        >
+                            <div
+                                style="
+                                    background: var(--bg2);
+                                    border: 1px solid var(--border);
+                                    border-radius: 14px;
+                                    padding: 24px;
+                                "
+                            >
+                                <div
+                                    style="
+                                        font-family: Orbitron, sans-serif;
+                                        font-size: 14px;
+                                        margin-bottom: 20px;
+                                        color: var(--accent);
+                                    "
+                                >
+                                    HAFTALIK DAROMAD
+                                </div>
+                                <div id="revenue-chart"></div>
+                            </div>
+                            <div
+                                style="
+                                    background: var(--bg2);
+                                    border: 1px solid var(--border);
+                                    border-radius: 14px;
+                                    padding: 24px;
+                                "
+                            >
+                                <div
+                                    style="
+                                        font-family: Orbitron, sans-serif;
+                                        font-size: 14px;
+                                        margin-bottom: 20px;
+                                        color: var(--accent);
+                                    "
+                                >
+                                    PC BANDLIK
+                                </div>
+                                <div id="usage-chart"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings -->
+                    <div class="admin-view" id="admin-settings">
+                        <div class="section-title" style="margin-bottom: 24px">
+                            ⚙️ <span>Sozlamalar</span>
+                        </div>
+                        <div style="max-width: 520px">
+                            <div class="profile-card">
+                                <div
+                                    style="
+                                        font-family: Orbitron, sans-serif;
+                                        font-size: 13px;
+                                        color: var(--text2);
+                                        margin-bottom: 20px;
+                                    "
+                                >
+                                    NARXLAR (1 soat uchun)
+                                </div>
+                                <div class="form-group">
+                                    <label>Normal PC narxi (so'm)</label
+                                    ><input
+                                        type="number"
+                                        id="price-normal"
+                                        value="5000"
+                                    />
+                                </div>
+                                <div class="form-group">
+                                    <label>Pro PC narxi (so'm)</label
+                                    ><input
+                                        type="number"
+                                        id="price-pro"
+                                        value="8000"
+                                    />
+                                </div>
+                                <div class="form-group">
+                                    <label>VIP narxi (so'm)</label
+                                    ><input
+                                        type="number"
+                                        id="price-vip"
+                                        value="12000"
+                                    />
+                                </div>
+                                <div class="form-group">
+                                    <label>Stream Zona narxi (so'm)</label
+                                    ><input
+                                        type="number"
+                                        id="price-stream"
+                                        value="15000"
+                                    />
+                                </div>
+                                <hr
+                                    style="
+                                        border-color: var(--border);
+                                        margin: 20px 0;
+                                    "
+                                />
+                                <div
+                                    style="
+                                        font-family: Orbitron, sans-serif;
+                                        font-size: 13px;
+                                        color: var(--text2);
+                                        margin-bottom: 12px;
+                                    "
+                                >
+                                    ONLAYN TO'LOV KARTA
+                                </div>
+                                <div class="form-group">
+                                    <label>Karta raqami (to'lov uchun)</label
+                                    ><input
+                                        type="text"
+                                        id="sett-card"
+                                        placeholder="8600 0000 0000 0000"
+                                    />
+                                </div>
+                                <div class="form-group">
+                                    <label>Karta egasi</label
+                                    ><input
+                                        type="text"
+                                        id="sett-card-name"
+                                        placeholder="ALISHER NAZAROV"
+                                    />
+                                </div>
+                                <hr
+                                    style="
+                                        border-color: var(--border);
+                                        margin: 20px 0;
+                                    "
+                                />
+                                <div
+                                    style="
+                                        font-family: Orbitron, sans-serif;
+                                        font-size: 13px;
+                                        color: var(--text2);
+                                        margin-bottom: 20px;
+                                    "
+                                >
+                                    ADMIN HISOB
+                                </div>
+                                <div class="form-group">
+                                    <label>Admin Login</label
+                                    ><input
+                                        type="text"
+                                        id="sett-login"
+                                        placeholder="admin"
+                                    />
+                                </div>
+                                <div class="form-group">
+                                    <label>Yangi Parol</label
+                                    ><input
+                                        type="password"
+                                        id="sett-pass"
+                                        placeholder="(o'zgartirish uchun)"
+                                    />
+                                </div>
+                                <button
+                                    class="btn-primary"
+                                    onclick="saveSettings()"
+                                >
+                                    SAQLASH
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== BOOKING MODAL ===== -->
+        <div class="modal-overlay" id="book-modal">
+            <div class="modal">
+                <button class="modal-close" onclick="closeModal()">✕</button>
+                <div class="modal-title" id="modal-title">
+                    PC #1 — Bron Qilish
+                </div>
+                <div
+                    style="
+                        font-size: 13px;
+                        color: var(--text2);
+                        margin-bottom: 16px;
+                    "
+                >
+                    Necha soat o'ynamoqchisiz?
+                </div>
+                <div class="time-options" id="time-opts"></div>
+                <div class="price-display">
+                    <div>
+                        <div class="price-label">To'lov summasi</div>
+                        <div
+                            style="
+                                font-size: 12px;
+                                color: var(--text2);
+                                margin-top: 2px;
+                            "
+                            id="modal-price-note"
+                        >
+                            2 soat × 5,000 so'm
+                        </div>
+                    </div>
+                    <div class="price-val" id="modal-price">10,000 so'm</div>
+                </div>
+                <div class="form-group">
+                    <label>TELEFON RAQAM *</label>
+                    <input
+                        type="tel"
+                        id="book-phone"
+                        placeholder="+998 90 123 45 67"
+                        maxlength="17"
+                    />
+                </div>
+                <div
+                    style="
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        gap: 12px;
+                    "
+                >
+                    <div class="form-group">
+                        <label>KELISH SANASI *</label
+                        ><input type="date" id="book-date" />
+                    </div>
+                    <div class="form-group">
+                        <label>KELISH VAQTI *</label
+                        ><input type="time" id="book-time" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>IZOH (ixtiyoriy)</label
+                    ><input type="text" id="book-note" placeholder="..." />
+                </div>
+
+                <!-- Payment section (hidden for VIP) -->
+                <div id="payment-section">
+                    <div
+                        style="
+                            font-family: Orbitron, sans-serif;
+                            font-size: 12px;
+                            color: var(--text2);
+                            margin-bottom: 12px;
+                            letter-spacing: 1px;
+                        "
+                    >
+                        TO'LOV USULI
+                    </div>
+                    <div class="payment-options">
+                        <div
+                            class="pay-opt"
+                            id="pay-opt-cash"
+                            onclick="selectPayment('cash')"
+                        >
+                            <div class="pay-opt-icon">💵</div>
+                            <div class="pay-opt-label">Naqt pul</div>
+                            <div class="pay-opt-sub">Kelganda to'laysiz</div>
+                        </div>
+                        <div
+                            class="pay-opt"
+                            id="pay-opt-online"
+                            onclick="selectPayment('online')"
+                        >
+                            <div class="pay-opt-icon">💳</div>
+                            <div class="pay-opt-label">Onlayn</div>
+                            <div class="pay-opt-sub">Karta orqali</div>
+                        </div>
+                    </div>
+                    <!-- Card info shown when online selected -->
+                    <div
+                        id="card-info-block"
+                        style="display: none"
+                        class="card-info-block"
+                    >
+                        <div class="card-visual">
+                            <div class="card-chip">▪▪▪</div>
+                            <div class="card-num" id="card-display-num">
+                                5440 8103 1875 8302
+                            </div>
+                            <div class="card-holder" id="card-display-name">
+                                RAXMATULLAYEV UMARBEK
+                            </div>
+                            <div class="card-label">RAXMATULLAYEV UMARBEK</div>
+                        </div>
+                        <div
+                            style="
+                                font-size: 12px;
+                                color: var(--text2);
+                                margin-top: 10px;
+                                text-align: center;
+                            "
+                        >
+                            Yuqoridagi kartaga to'lov qiling, so'ng bronni
+                            tasdiqlang
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="confirmBooking()">
+                    ✅ TASDIQLASH
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== FOOD ORDER MODAL ===== -->
+        <div class="modal-overlay" id="food-modal">
+            <div class="modal">
+                <button class="modal-close" onclick="closeFoodModal()">
+                    ✕
+                </button>
+                <div class="modal-title">🛒 Savatcha</div>
+                <div
+                    id="food-modal-pc"
+                    style="
+                        font-size: 13px;
+                        color: var(--accent);
+                        margin-bottom: 16px;
+                    "
+                ></div>
+                <div id="food-cart-items"></div>
+                <div class="price-display" style="margin-top: 16px">
+                    <div><div class="price-label">Jami summa</div></div>
+                    <div class="price-val" id="food-cart-total">0 so'm</div>
+                </div>
+                <div class="form-group" style="margin-top: 12px">
+                    <label>IZOH (ixtiyoriy)</label
+                    ><input
+                        type="text"
+                        id="food-note"
+                        placeholder="Qo'shimcha xohishlar..."
+                    />
+                </div>
+                <button class="btn-primary" onclick="submitFoodOrder()">
+                    📨 ZAKAZ YUBORISH
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== ADMIN LOGIN MODAL ===== -->
+        <div class="modal-overlay" id="admin-login-modal">
+            <div class="modal">
+                <button class="modal-close" onclick="closeAdminLogin()">
+                    ✕
+                </button>
+                <div class="modal-title">🛡️ Admin Kirish</div>
+                <div class="form-group">
+                    <label>LOGIN</label
+                    ><input type="text" id="admin-login" placeholder="admin" />
+                </div>
+                <div class="form-group">
+                    <label>PAROL</label
+                    ><input
+                        type="password"
+                        id="admin-pass"
+                        placeholder="••••••"
+                        onkeydown="if (event.key === 'Enter') adminLogin();"
+                    />
+                </div>
+                <button class="btn-primary" onclick="adminLogin()">
+                    KIRISH
+                </button>
+            </div>
+        </div>
+
+        <div class="toast-container" id="toast-container"></div>
+        <script src="script.js"></script>
+    </body>
+</html>
